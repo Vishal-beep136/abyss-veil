@@ -2,9 +2,11 @@
 import { useNameInput } from "@/context/NameProviderContext";
 import { getClassSystemDataByUserName } from "@/data/class-system";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React, { useMemo, useEffect, useCallback } from "react";
 
 const Page = () => {
+  const router = useRouter();
   const { userName } = useNameInput();
   const classSystemData = useMemo(
     () => getClassSystemDataByUserName(userName),
@@ -14,23 +16,23 @@ const Page = () => {
   // Force cleanup and optimization when component mounts
   useEffect(() => {
     // Force garbage collection hint
-    if ('gc' in window && typeof window.gc === 'function') {
+    if ("gc" in window && typeof window.gc === "function") {
       window.gc();
     }
-    
+
     // Optimize scroll behavior
     const optimizeScrolling = () => {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
       setTimeout(() => {
-        document.body.style.overflow = '';
+        document.body.style.overflow = "";
       }, 100);
     };
-    
+
     optimizeScrolling();
-    
+
     return () => {
       // Cleanup on unmount
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     };
   }, []);
 
@@ -38,9 +40,9 @@ const Page = () => {
   const scrollContainerRef = useCallback((node: HTMLDivElement | null) => {
     if (node) {
       // Apply performance optimizations to scroll container
-      node.style.transform = 'translateZ(0)'; // Force hardware acceleration
-      node.style.backfaceVisibility = 'hidden';
-      node.style.perspective = '1000px';
+      node.style.transform = "translateZ(0)"; // Force hardware acceleration
+      node.style.backfaceVisibility = "hidden";
+      node.style.perspective = "1000px";
     }
   }, []);
 
@@ -51,7 +53,10 @@ const Page = () => {
         backgroundImage: "url(/horror-bg.jpg)",
       }}
     >
-      <div className="bg-black/90 border-2 border-cyan-400 shadow-[0_0_15px_rgba(0,217,255,0.4)] max-w-2xl w-full max-h-[95vh] flex flex-col transform-gpu" style={{ contain: "layout style" }}>
+      <div
+        className="bg-black/90 border-2 border-cyan-400 shadow-[0_0_15px_rgba(0,217,255,0.4)] max-w-2xl w-full max-h-[95vh] flex flex-col transform-gpu"
+        style={{ contain: "layout style" }}
+      >
         {/* Fixed Header */}
         <div className="border-b border-cyan-400 p-3 sm:p-4 md:p-6 pb-2 sm:pb-3 shrink-0">
           <h1
@@ -66,11 +71,11 @@ const Page = () => {
         <div
           ref={scrollContainerRef}
           className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-6"
-          style={{ 
-            scrollBehavior: "smooth", 
+          style={{
+            scrollBehavior: "smooth",
             willChange: "scroll-position",
             contain: "layout style paint",
-            WebkitOverflowScrolling: "touch"
+            WebkitOverflowScrolling: "touch",
           }}
         >
           <div className="mb-3 sm:mb-4">
@@ -151,6 +156,12 @@ const Page = () => {
               </p>
             </div>
           </div>
+          <button
+            onClick={() => router.replace("/")}
+            className="bg-cyan-400/20 border-2 border-cyan-400 text-cyan-400 py-2 sm:py-3 px-4 sm:px-8 w-full cursor-pointer text-sm sm:text-lg font-bold shadow-[0_0_5px_rgba(0,217,255,0.8)] transition-all duration-300 hover:bg-cyan-400/30 hover:shadow-[0_0_15px_rgba(0,217,255,0.6)] active:scale-95 mt-3 sm:mt-4"
+          >
+            Try Another Name
+          </button>
         </div>
       </div>
     </div>
