@@ -1,6 +1,13 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## AbyssVeil (Halloween hackathon 🎃)
 
-## Getting Started
+AbyssVeil was inspired by the Solo Leveling system, a world where characters awaken hidden powers through mysterious “System Messages.”
+I wanted to reimagine that feeling of awakening but with a Halloween twist - eerie, mysterious, and empowering.
+
+### Tech Stacks
+React JS <br>
+Next JS (v16) <br>
+Three JS <br>
+Tailwind CSS <br>
 
 First, run the development server:
 
@@ -14,23 +21,11 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 🙏 Credits & Acknowledgments
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Some 3D assets and models used in AbyssVeil were sourced from publicly available online resources.  
+While I do not recall the exact origin of one model, it was used under the assumption of being free or open for non-commercial hackathon use.  
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Full credit and respect go to the original creators of any referenced assets.  
+If identified, I’ll update the credits accordingly.
