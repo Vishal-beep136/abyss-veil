@@ -14,7 +14,7 @@ interface InputProviderProps {
 }
 
 export const NameProvider: React.FC<InputProviderProps> = ({ children }) => {
-  const [userName, setUserName] = useState<string>("Alan Walker");
+  const [userName, setUserName] = useState<string>("");
 
   return (
     <NameContext.Provider value={{ userName, setUserName }}>

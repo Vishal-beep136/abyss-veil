@@ -13,6 +13,8 @@ const Page = () => {
   const { togglePlay } = useBgmAudio();
   const { setUserName, userName } = useNameInput();
   const [glitchTransform, setGlitchTransform] = useState({ x: 0, y: 0 });
+  const [showError, setShowError] = useState(false);
+  const [errorIntensity, setErrorIntensity] = useState(0);
   const [glitchColors] = useState({
     red: 0,
     green: 120,
@@ -234,7 +236,18 @@ const Page = () => {
           className="mt-10"
         >
           <button
-            onClick={() => router.push("/unveil")}
+            onClick={() => {
+              if (!userName.trim()) {
+                setShowError(true);
+                setErrorIntensity(1);
+                setTimeout(() => {
+                  setShowError(false);
+                  setErrorIntensity(0);
+                }, 3000);
+              } else {
+                router.push("/unveil");
+              }
+            }}
             className="relative px-8 py-4 bg-cyan-950/30 border-2 border-cyan-300/50 backdrop-blur-sm text-cyan-400 text-sm font-bold tracking-wider cursor-pointer shadow-cyan-600 transition-all duration-300 overflow-hidden group"
             style={{
               textShadow:
@@ -254,6 +267,115 @@ const Page = () => {
             />
           </button>
         </motion.div>
+
+        {showError && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              y: 0,
+            }}
+            exit={{ opacity: 0, scale: 0.8, y: -20 }}
+            transition={{ duration: 0.3, type: "spring", stiffness: 200 }}
+            className="mt-8 relative"
+          >
+            {/* Dark Aura Background */}
+            <div
+              className="absolute inset-0 rounded-lg"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(0, 139, 139, 0.4) 0%, rgba(0, 0, 0, 0.8) 70%, transparent 100%)",
+                filter: "blur(10px)",
+                transform: `scale(${1 + errorIntensity * 0.2})`,
+                animation: "pulse 1.5s infinite",
+              }}
+            />
+
+            {/* Main Error Container */}
+            <div
+              className="relative bg-black border-2 border-cyan-400 p-6 backdrop-blur-md shadow-2xl"
+              style={{
+                boxShadow: `
+            0 0 20px rgba(0, 255, 255, ${errorIntensity * 0.5}),
+            0 0 40px rgba(0, 139, 139, ${errorIntensity * 0.3}),
+            inset 0 0 20px rgba(0, 0, 0, 0.8)
+          `,
+              }}
+            >
+              {/* Glitch Overlay */}
+              <div
+                className="absolute inset-0 pointer-events-none opacity-20"
+                style={{
+                  background:
+                    "repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 255, 255, 0.1) 2px, rgba(0, 255, 255, 0.1) 4px)",
+                  animation: "glitchMove 0.1s infinite",
+                }}
+              />
+
+              {/* Error Icon */}
+              <div className="text-center mb-4">
+                <div
+                  className="inline-block text-6xl font-bold text-cyan-400 animate-bounce"
+                  style={{
+                    filter: `drop-shadow(0 0 10px rgba(0, 255, 255, ${errorIntensity}))`,
+                    textShadow: "0 0 20px rgba(255, 0, 0, 0.8)",
+                  }}
+                >
+                  ‼️
+                </div>
+              </div>
+
+              {/* Main Error Text */}
+              <motion.h2
+                animate={{
+                  textShadow: [
+                    "0 0 10px rgba(255, 0, 0, 0.8)",
+                    "0 0 20px rgba(255, 0, 0, 1), 0 0 30px rgba(139, 0, 0, 0.8)",
+                    "0 0 10px rgba(255, 0, 0, 0.8)",
+                  ],
+                }}
+                transition={{ duration: 1, repeat: Infinity }}
+                className="text-2xl font-bold text-cyan-400 text-center mb-2 tracking-wider"
+                style={{
+                  fontFamily: "monospace",
+                  transform: `skewX(-2deg)`,
+                }}
+              >
+                SYSTEM ERROR
+              </motion.h2>
+
+              {/* Dramatic Error Message */}
+              <motion.p
+                animate={{
+                  opacity: [0.7, 1, 0.7],
+                }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className="text-cyan-300 text-center text-lg font-semibold"
+                style={{
+                  textShadow:
+                    "0 0 10px rgba(255, 0, 0, 0.8), 0 0 20px rgba(255, 0, 0, 0.5)",
+                }}
+              >
+                The Abyss demands a name...
+              </motion.p>
+
+              {/* Subtitle */}
+              <p
+                className="text-cyan-200/70 text-center text-sm mt-2 italic"
+                style={{
+                  textShadow: "0 0 5px rgba(255, 0, 0, 0.5)",
+                }}
+              >
+                You cannot proceed without revealing your identity to the void.
+              </p>
+
+              {/* Animated Border Lines */}
+              <div className="absolute top-0 left-0 w-full h-0.5 bg-linear-to-r from-transparent via-cyan-500 to-transparent animate-pulse" />
+              <div className="absolute bottom-0 left-0 w-full h-0.5 bg-linear-to-r from-transparent via-cyan-500 to-transparent animate-pulse" />
+            </div>
+          </motion.div>
+        )}
       </div>
 
       <style jsx>{`
@@ -263,6 +385,57 @@ const Page = () => {
           }
           100% {
             transform: translateY(4px);
+          }
+        }
+
+        @keyframes glitchMove {
+          0% {
+            transform: translateX(0);
+          }
+          10% {
+            transform: translateX(-2px);
+          }
+          20% {
+            transform: translateX(2px);
+          }
+          30% {
+            transform: translateX(-1px);
+          }
+          40% {
+            transform: translateX(1px);
+          }
+          50% {
+            transform: translateX(-2px);
+          }
+          60% {
+            transform: translateX(2px);
+          }
+          70% {
+            transform: translateX(-1px);
+          }
+          80% {
+            transform: translateX(1px);
+          }
+          90% {
+            transform: translateX(-1px);
+          }
+          100% {
+            transform: translateX(0);
+          }
+        }
+
+        @keyframes pulse {
+          0% {
+            opacity: 0.4;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 0.8;
+            transform: scale(1.05);
+          }
+          100% {
+            opacity: 0.4;
+            transform: scale(1);
           }
         }
       `}</style>
